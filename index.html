@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta property="og:title" content="MAESTRO | منيو المطعم">
+<meta property="og:description" content="بيتزا، كريب، برجر، سندوتشات ومكرونة.">
+<meta property="og:image" content="https://your-site.com/images/logo.jpg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAESTRO | منيو المطعم</title>
+<meta name="description" content="منيو وأسعار مطعم ماسترو: بيتزا، كريب، برجر، سندوتشات ومكرونة.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Inter:wght@600&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#home">MAESTRO</a>
+  <button id="toggle" aria-label="القائمة" aria-expanded="false">☰</button>
+  <nav id="links"><a href="#home">الرئيسية</a><a href="#menu">المنيو</a><a href="#about">عن المطعم</a><a href="#contact">تواصل معنا</a></nav>
+</header>
+<main>
+<section id="home" class="hero">
+  <p class="logo">MAESTRO</p>
+  <h1>طعم يخليك ترجع تاني.</h1>
+  <p>سندوتشات، بيتزا، كريب، وبرجر معمولين بحب.</p>
+  <div class="actions"><a class="btn wa">اطلب دلوقتي</a><a class="btn ghost" href="#menu">اكتشف المنيو</a></div>
+</section>
+<section id="gallery" class="gallery"><h2>من مطبخنا</h2><div class="strip"><div id="track"></div></div></section>
+<section id="menu" class="menu">
+  <button id="back" hidden>→ كل الأقسام</button>
+  <h2 id="title">المنيو</h2>
+  <div id="tabs" hidden></div>
+  <input id="search" type="search" placeholder="دوّر على صنف..." aria-label="بحث في المنيو">
+  <button id="lucky">🎲 محتار تاكل إيه؟</button>
+  <div id="list" aria-live="polite"></div>
+</section>
+<section id="about" class="block reveal">
+  <h2>عن ماسترو</h2>
+  <p>بيتزا وكريب وبرجر وسندوتشات ومكرونة، كلها في مكان واحد. اختار من المنيو وكلمنا.</p>
+</section>
+<section id="contact" class="block reveal">
+  <h2>اطلب أو اسأل</h2>
+  <div class="actions">
+    <a class="btn wa">واتساب</a>
+    <a class="btn ghost" href="tel:01020100179">01020100179</a>
+    <a class="btn ghost" href="tel:01013623344">01013623344</a>
+    <a class="btn ghost" href="https://facebook.com/share/19qPcbgKDw" target="_blank" rel="noopener">فيسبوك</a>
+  </div>
+</section>
+</main>
+<div class="bar"><a href="#menu">📋 المنيو</a><a class="wa">💬 واتساب</a><a href="tel:01020100179">📞 اتصال</a></div>
+<dialog id="spin">
+  <h3>محتار تاكل إيه؟</h3>
+  <label>القسم <select id="pickCat"><option value="">أي حاجة</option></select></label>
+  <label>أقصى سعر <select id="budget"><option value="999">مفتوح</option><option>75</option><option>100</option><option>150</option><option>200</option></select></label>
+  <div id="reel">؟</div>
+  <div id="result"></div>
+  <button id="go">لف</button> <button id="close">إغلاق</button>
+</dialog>
+<footer>© <span id="year"></span> MAESTRO</footer>
+<script src="script.js"></script>
+</body>
+</html>

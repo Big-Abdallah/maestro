@@ -1,0 +1,75 @@
+:root{--wood:#2B160E;--espresso:#4A291B;--caramel:#D6AE83;--cream:#FFF0D5;--brick:#A64A30;--sand:#E6D1B4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:Cairo,sans-serif;background:var(--wood);color:var(--cream);line-height:1.7}
+a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 20px;background:var(--espresso)}
+.brand,.logo{font-family:"Playfair Display",serif;direction:ltr;color:var(--caramel)}
+.brand{font-size:24px}
+#links{display:flex;gap:24px}
+#toggle{display:none;background:none;border:0;color:var(--cream);font-size:26px}
+.hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px 20px;background:repeating-linear-gradient(90deg,transparent 0 118px,#0004 118px 120px),radial-gradient(circle at 50% 35%,var(--espresso),var(--wood) 70%)}
+.hero>*{animation:up .7s both}
+.hero>:nth-child(2){animation-delay:.12s}.hero>:nth-child(3){animation-delay:.24s}.hero>:nth-child(4){animation-delay:.36s}
+.logo{font-size:clamp(48px,13vw,120px);line-height:1.2}
+h1{font-size:clamp(28px,6vw,56px);font-weight:900}
+h2{font-size:clamp(30px,5vw,44px);font-weight:900;margin-bottom:16px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.btn{padding:12px 24px;border-radius:10px;font-weight:700;border:1px solid var(--caramel);transition:.2s}
+.wa{background:var(--caramel);color:var(--wood)}
+.btn:hover{transform:translateY(-4px)}
+.menu{background:var(--sand);color:var(--wood);padding:64px 16px;text-align:center}
+#search{width:min(420px,100%);padding:12px 16px;border-radius:10px;border:1px solid var(--espresso);background:var(--cream);color:var(--wood);font:inherit}
+#tabs{position:sticky;top:64px;z-index:4;display:flex;gap:8px;overflow-x:auto;padding:12px 0;background:var(--sand)}
+#tabs button{flex:none;font:700 15px Cairo,sans-serif;padding:8px 18px;border-radius:99px;border:1px solid var(--espresso);background:none;color:var(--wood);cursor:pointer;transition:.2s}
+#tabs button.on{background:var(--espresso);color:var(--cream)}
+#tabs button:first-child{margin-inline-start:auto}#tabs button:last-child{margin-inline-end:auto}
+#list{max-width:1100px;margin:auto;text-align:start}
+#list h3{font-size:26px;margin:28px 0 12px;border-bottom:3px double var(--brick)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--cream);padding:14px 16px;border-radius:12px;animation:up .4s both;transition:transform .2s,box-shadow .2s}
+.item:hover{transform:translateY(-4px);box-shadow:0 8px 20px #2b160e33}
+.price{display:flex;gap:14px;color:var(--brick);font:600 20px Inter,sans-serif;text-align:center}
+.price small{display:block;font:700 11px Cairo,sans-serif;color:var(--espresso)}
+.block{padding:72px 20px;text-align:center;max-width:760px;margin:auto}
+footer{text-align:center;padding:24px;background:var(--espresso)}
+.hide{opacity:0;transform:translateY(24px)}
+.reveal{transition:opacity .6s,transform .6s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:700px){#toggle{display:block}#links{display:none;position:absolute;top:64px;inset-inline:0;flex-direction:column;gap:12px;padding:16px 20px;background:var(--espresso)}#links.open{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+[hidden]{display:none!important}
+.menu{min-height:80vh}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:24px;text-align:center}
+.card{display:flex;flex-direction:column;align-items:center;padding:24px 10px;border-radius:20px;background:var(--espresso);color:var(--cream);border:2px solid transparent;transition:.2s;animation:up .5s both}
+.card:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--caramel)}
+.card i{font-size:52px;font-style:normal}.card b{font-size:21px}.card span{font-size:13px;color:var(--caramel)}
+#tabs a{flex:none;padding:6px 16px;border-radius:99px;border:1px solid var(--espresso);font-weight:700}
+#tabs a.on{background:var(--espresso);color:var(--cream)}
+#back,#lucky,dialog button{font:700 15px Cairo,sans-serif;padding:10px 18px;border-radius:10px;border:1px solid var(--espresso);background:var(--cream);color:var(--wood);cursor:pointer}
+#back{display:block;margin-bottom:8px}
+#lucky,#go{background:var(--brick);color:var(--cream)}
+#lucky{margin:8px}
+.grid{margin-top:12px}
+.price a{min-width:58px;min-height:48px;padding:4px 8px;border:1px solid var(--brick);border-radius:8px}
+.price a:active{background:var(--brick);color:var(--cream)}
+dialog{margin:auto;width:min(420px,92%);padding:20px;border:2px solid var(--caramel);border-radius:20px;background:var(--sand);color:var(--wood);text-align:center}
+dialog::backdrop{background:#000a}
+dialog label{display:flex;justify-content:space-between;margin:10px 0}
+select{font:inherit;min-width:160px}
+#reel{font-size:24px;font-weight:900;padding:20px;margin:12px 0;border-block:3px double var(--brick)}
+#result{text-align:start;margin-bottom:12px}
+.bar{display:none}
+@media(max-width:700px){body{padding-bottom:64px}.bar{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:6;background:var(--wood);border-top:1px solid var(--caramel)}.bar a{flex:1;text-align:center;padding:16px 4px;font-weight:700}}
+.item>span:first-child{flex:1;min-width:0;font-weight:700}.item em{display:block;font:400 13px/1.6 Cairo,sans-serif;color:var(--espresso)}
+.card svg,#title svg{width:60px;height:60px;fill:none;stroke:var(--caramel);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#title svg{width:44px;height:44px;vertical-align:middle;stroke:var(--brick)}
+.gallery{padding:48px 0;text-align:center}
+.strip{overflow:hidden;direction:ltr}
+#track{display:flex;width:max-content;animation:slide 40s linear infinite}
+.strip:hover #track,.strip:active #track{animation-play-state:paused}
+#track figure{position:relative;width:260px;height:200px;margin-right:16px;border-radius:20px;overflow:hidden;background:var(--espresso);display:grid;place-items:center;color:var(--caramel)}
+#track img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.strip{overflow-x:auto}}
