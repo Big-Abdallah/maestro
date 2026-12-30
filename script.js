@@ -120,3 +120,37 @@ $("#year").textContent = new Date().getFullYear();
 // شريط الصور: حط الصور في فولدر images بأسماء 1.jpg لحد 10.jpg
 const shots = Array.from({ length: 10 }, (_, i) => `<figure><span>صورة ${i + 1}</span><img src="images/${i + 1}.jpg" alt="من أكل ماسترو" onerror="this.remove()"></figure>`).join("");
 $("#track").innerHTML = shots + shots;
+
+
+
+// تيم رأس السنة 2027: بيختفي لوحده بعد 7 يناير
+(() => {
+  if (new Date() >= new Date(2027, 0, 8)) return;
+
+  const style = document.createElement("style");
+  style.textContent = `
+.lights{position:sticky;top:64px;z-index:5;height:0;display:flex;justify-content:space-around;pointer-events:none}
+.lights i{width:8px;height:12px;border-radius:50%;background:#ffd36b;box-shadow:0 0 10px currentColor;color:#ffd36b;animation:blink 1.4s infinite alternate}
+.lights i:nth-child(3n){background:#ff6b5a;color:#ff6b5a;animation-delay:.5s}
+.lights i:nth-child(3n+1){background:#7ddc8b;color:#7ddc8b;animation-delay:.9s}
+@keyframes blink{to{opacity:.3}}
+.flake{position:fixed;top:-20px;z-index:3;pointer-events:none;color:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,105vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.flake{display:none}}`;
+  document.head.append(style);
+
+  document.querySelector(".nav").insertAdjacentHTML("afterend",
+    `<div class="lights" aria-hidden="true">${"<i></i>".repeat(18)}</div>`);
+
+  for (let i = 0; i < 25; i++) {
+    const f = document.createElement("span");
+    f.className = "flake";
+    f.textContent = "❄";
+    f.setAttribute("aria-hidden", "true");
+    f.style.cssText = `left:${Math.random() * 100}%;font-size:${8 + Math.random() * 12}px;opacity:${0.3 + Math.random() * 0.5};animation-duration:${7 + Math.random() * 8}s;animation-delay:-${Math.random() * 15}s`;
+    document.body.append(f);
+  }
+})();
+
+
+
